@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Unlisted until Emily shares the link (1 Jan 2027). Take this line out at launch so search engines can find it. -->
+<meta name="robots" content="noindex">
+<title>Join the waitlist | ScaffCover Studio</title>
+<meta name="description" content="Join the waitlist for early access to ScaffCover Studio. Build your scaffold in 3D, add ScaffCover and see your parts list.">
+<link rel="preload" href="/assets-studio-InterTight-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';src:url(/assets-studio-InterTight-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(/assets-studio-InterTight-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+/* The look of www.scaffcover.com: full-height hero, navy panel, Inter Tight, squared blue button. */
+:root{--accent:#ff7625;--film:#040f19;--film-light:#0c2135;--film-edge:#193a59;--rim:rgba(160,204,237,.24);--muted:#bcd1e4;--shadow:rgba(0,0,0,.24);--panel:#091c30;--bar:#102438;--ink:#0a2037;--on-dark:#fff;--on-dark-soft:#c9d7e4;--sky:#6db4f5;--button:#1374cf;--button-hover:#1067b8;--hair:rgba(255,255,255,.18);--field:#fff;--line:#8a9dae;--error:#ffb4a9;--radius:4px;--font:'Inter Tight',system-ui,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--panel);color:var(--on-dark);font:400 17px/1.5 var(--font)}
+.page{display:grid;grid-template-columns:minmax(0,66fr) minmax(400px,34fr);grid-template-rows:auto 1fr;min-height:100vh;min-height:100svh}
+header{grid-column:1/-1;background:var(--bar);border-bottom:1px solid var(--hair);padding:20px clamp(24px,3.4vw,48px);height:65px}
+header img{display:block;width:140px;height:auto}
+.hero{position:sticky;top:0;height:calc(100vh - 65px);height:calc(100svh - 65px);overflow:hidden}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.panel{display:flex;flex-direction:column;justify-content:center;padding:36px clamp(24px,3.4vw,52px)}
+.inner{width:100%;max-width:480px;margin:0 auto}
+.product{margin:0 0 10px;font-weight:700;color:var(--sky)}
+h1{font-size:clamp(30px,2.45vw,44px);line-height:1.06;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.lead{margin:0 0 26px;color:var(--on-dark-soft)}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+h2:focus{outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.field{margin:0 0 14px}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+label span{font-weight:400;color:var(--on-dark-soft)}
+input{width:100%;min-height:46px;padding:9px 12px;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:var(--radius)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--error);box-shadow:0 0 0 2px var(--error)}
+.err{margin:6px 0 0;color:var(--error);font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;min-height:50px;margin-top:6px;border:0;border-radius:var(--radius);background:var(--button);color:var(--on-dark);font:700 15px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--button-hover)}
+button:disabled{cursor:default;opacity:.7}
+.small{margin:12px 0 0;font-size:14px;color:var(--on-dark-soft)}
+.thanks{border-top:1px solid var(--hair);padding-top:26px}
+.thanks p{margin:0;font-size:18px;color:var(--on-dark-soft)}
+@media (max-width:1000px){
+ .page{display:block}
+ .hero{position:static;height:clamp(200px,56vw,420px)}
+ .hero img{object-position:50% 52%}
+ .panel{padding:26px 24px 36px}
+}
+@media (max-width:360px){.two{grid-template-columns:1fr}}
+/* Snap 51. Presentation only. Keep the Portal form and handler separate. */
+.page{grid-template-columns:minmax(0,61fr) minmax(430px,39fr);--mast:72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--mast);padding:0 clamp(30px,4vw,76px)}
+header img{width:174px;height:auto}
+.opening{display:flex;align-items:center;gap:10px;color:var(--on-dark-soft);font-size:15px;line-height:1.25;text-align:right}
+.opening strong{font-weight:700;color:var(--on-dark)}
+.opening svg{flex-shrink:0;color:var(--accent);width:19px;height:19px}
+.hero{background:radial-gradient(ellipse at 74% 35%,var(--film-edge),var(--film-light) 50%,var(--film) 96%);display:flex;align-items:center;height:calc(100vh - var(--mast));height:calc(100svh - var(--mast));align-self:start}
+.frame{position:relative;width:100%;aspect-ratio:16/9;isolation:isolate;background:var(--film)}
+@media(min-width:1001px){
+ .hero{padding:0 clamp(24px,3.25vw,86px)}
+ .frame{box-shadow:0 0 0 1px var(--rim),0 28px 60px var(--shadow);max-width:calc((100svh - var(--mast) - 40px)*16/9);margin:auto}
+}
+.frame video{width:100%;height:100%;display:block;object-fit:contain;background:var(--film)}
+.frame video:focus-visible{outline:3px solid var(--sky);outline-offset:-4px}
+button.play,button.play:hover{position:absolute;inset:0;margin:0;text-align:left;letter-spacing:0;text-transform:none;display:block;padding:0;background:none;color:var(--on-dark);border:0;border-radius:0;outline-offset:-4px}
+.playmark{position:absolute;display:flex;align-items:center;left:5.3%;bottom:15%;gap:12px;text-shadow:0 1px 3px var(--film);font:700 clamp(15px,1.14vw,20px)/1.1 var(--font)}
+.playmark svg{display:block;width:clamp(42px,3.55vw,60px);height:auto;flex:none;background:var(--accent);color:var(--ink);border-radius:50%;padding:0;box-shadow:0 3px 18px var(--shadow)}
+.play:hover .playmark svg,.play:focus-visible .playmark svg{background:var(--on-dark)}
+.duration{font-size:.91em;font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted);padding-left:12px;border-left:1px solid var(--hair)}
+.film-error{position:absolute;bottom:4px;left:4%;right:4%;text-align:center;background:var(--panel);padding:7px;margin:0;font-size:14px}
+.panel{padding:clamp(28px,4vh,54px) clamp(30px,3.85vw,76px)}
+.inner{max-width:510px;container-type:inline-size}
+.product{margin:0 0 16px;color:var(--sky);font-size:14px;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.product::before{content:"";width:23px;height:2px;background:var(--accent)}
+h1{margin:0 0 16px;font-size:clamp(25px,9.04cqi,49px);line-height:1.02;font-weight:700;letter-spacing:-.032em}
+h1 span{color:var(--accent)}
+.lead{font-size:clamp(17px,4.1cqi,20px);line-height:1.45;margin:0 0 25px;text-wrap:pretty}
+.field,.two{min-width:0}
+label{line-height:1.3}
+input{min-height:46px}
+#send{margin-top:6px;min-height:52px;font-size:16px;letter-spacing:.04em}
+.small{line-height:1.4;margin:13px 0 0}
+.small a{color:var(--on-dark);text-underline-offset:3px}
+.small a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(min-width:1001px) and (max-height:750px){
+ .page{--mast:58px}
+ .panel{padding-block:18px}
+ .field{margin-bottom:10px}
+ .product{margin-bottom:10px}
+ .lead{font-size:16.5px;line-height:1.35;margin:0 0 17px}
+ h1{margin-bottom:11px;font-size:min(9.04cqi,40px)}
+ #send{margin-top:4px;min-height:47px}
+ .small{margin-top:10px}
+}
+@media(min-width:1001px) and (max-height:520px){
+ .hero{position:static;height:auto;min-height:100%}
+}
+@media(max-width:1000px){
+ .page{--mast:64px}
+ .hero{height:auto;position:static}
+ .frame{margin:0 auto}
+ .inner{max-width:550px}
+ .panel{padding:31px 28px 34px}
+ .lead{margin-bottom:21px;font-size:17px}
+ .playmark{bottom:12%}
+}
+@media(max-width:600px){
+ .page{--mast:57px}
+ header{gap:10px;padding:0 5.15vw}
+ header img{width:clamp(123px,35vw,162px)}
+ .opening{font-size:13px;display:block}
+ .opening strong{display:block}
+ .opening svg{display:none}
+ .panel{padding:24px 5.15vw 22px}
+ .playmark{font-size:14px;bottom:10%;gap:8px}
+ .playmark svg{width:35px}
+ .duration{padding-left:8px;color:var(--on-dark)}
+ .product{font-size:12.5px;margin-bottom:10px;gap:8px}
+ .product::before{width:17px}
+ h1{margin-bottom:11px}
+ .lead{font-size:16px;line-height:1.36;margin-bottom:18px}
+ .two{grid-template-columns:1fr 1fr;column-gap:10px}
+ .field{margin-bottom:11px}
+ label{font-size:14.5px;margin-bottom:5px}
+ input{font-size:16px;min-height:44px;padding:8px 10px}
+ #send{min-height:48px;margin-top:5px;font-size:15.5px}
+ .small{margin-top:11px}
+}
+@media(max-width:360px){
+ .panel{padding-top:20px}
+ .playmark{bottom:8.5%}
+ .playmark svg{width:31px}
+ .playmark{font-size:13px}
+ .duration{display:none}
+ .field label{font-size:14px}
+ .opening{font-size:12px}
+ .product{font-size:11.5px;letter-spacing:.065em}
+}
+@media(forced-colors:active){button{border:1px solid ButtonText}.playmark svg{outline:2px solid ButtonText}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <img src="/assets-studio-logo.webp" width="600" height="99" alt="ScaffCover">
+  <div class="opening">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
+    <span>Planned for <strong>early February 2027</strong></span>
+  </div>
+</header>
+<section class="hero" aria-label="ScaffCover Studio film">
+  <div class="frame">
+    <!-- The film plays from the app: iPhones need it sent in parts, which this website's host does not always do. -->
+    <video id="walkthrough" width="1280" height="720" controls playsinline preload="none" poster="/assets-studio-film.jpg" src="https://app.scaffcover.com/studio-waitlist/snap51.mp4" aria-label="ScaffCover Studio walkthrough, 1 minute 11 seconds"></video>
+    <button type="button" class="play" aria-controls="walkthrough" aria-label="Play the ScaffCover Studio film, 1 minute 11 seconds" hidden>
+      <span class="playmark"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M19 14.5 34 24 19 33.5Z"/></svg><span class="watch">Watch the film</span><span class="duration">1:11</span></span>
+    </button>
+    <p class="film-error" role="status" hidden>Film unavailable. You can still join the waitlist.</p>
+  </div>
+</section>
+<main class="panel"><div class="inner">
+  <p class="product">ScaffCover Studio · Early access</p>
+  <h1>PLAN<span>.</span> QUOTE<span>.</span> TRAIN<span>.</span></h1>
+  <p class="lead" id="lead">Plan your containment in 3D. Get a parts list for your quote. Learn how the system fits together.</p>
+  <section aria-live="polite">
+    <form id="form" novalidate>
+      <div class="two">
+        <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" maxlength="80" required><p class="err" id="firstName-err" hidden></p></div>
+        <div class="field"><label for="lastName">Last name <span>(optional)</span></label><input id="lastName" name="lastName" autocomplete="family-name" maxlength="80"></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required><p class="err" id="email-err" hidden></p></div>
+      <div class="field"><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="200"></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button id="send" type="submit">Join the waitlist</button>
+      <p class="err" id="form-err" role="alert" hidden></p>
+      <p class="small">We’ll only use your details to contact you about ScaffCover Studio. See our <a href="https://app.scaffcover.com/privacy" target="_blank" rel="noopener">privacy policy</a> and <a href="https://app.scaffcover.com/terms" target="_blank" rel="noopener">website terms</a>.</p>
+    </form>
+    <div id="thanks" class="thanks" hidden>
+      <h2 tabindex="-1">Thanks, you’re on the waitlist for early access.</h2>
+      <p>We’ll email you when it’s available.</p>
+    </div>
+  </section>
+</div></main>
+</div>
+<script>
+/* Presentation only. Native player controls after an explicit play request. */
+(function(){
+  const video = document.getElementById('walkthrough');
+  const play = document.querySelector('.play');
+  const problem = document.querySelector('.film-error');
+  if (!video || !play) return;
+  function poster() {
+    video.controls = false;
+    video.tabIndex = -1;
+    play.hidden = false;
+  }
+  function failed() {
+    video.controls = true;
+    video.tabIndex = 0;
+    play.hidden = true;
+    problem.hidden = false;
+  }
+  play.addEventListener('click', function() {
+    play.hidden = true;
+    video.controls = true;
+    video.tabIndex = 0;
+    video.focus({preventScroll:true});
+    const request = video.play();
+    if (request) request.catch(failed);
+  });
+  video.addEventListener('error', failed);
+  video.addEventListener('playing', function(){ problem.hidden = true; });
+  if (video.error) failed(); else poster();
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('form'),send=document.getElementById('send'),opened=performance.now();
+  function show(id,text){
+    var p=document.getElementById(id+'-err'),i=document.getElementById(id);
+    p.textContent=text||'';p.hidden=!text;
+    if(i&&i.tagName==='INPUT'){if(text){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',p.id)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}}
+  }
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(send.disabled)return;
+    var v={};new FormData(form).forEach(function(x,k){v[k]=String(x).trim()});
+    show('firstName',v.firstName?'':'Please enter your first name.');
+    show('email',/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v.email)?'':'Please check your email address.');
+    show('form','');
+    var bad=form.querySelector('[aria-invalid=true]');
+    if(bad){bad.focus();return}
+    // The live site sends to the live app; preview copies send to the dev app.
+    var ENDPOINT=(/^(www\.)?scaffcover\.com$/.test(location.hostname)?'https://app.scaffcover.com':'https://portal.scaffcover.awesomate.dev')+'/api/public/studio-waitlist';
+    v.source=new URLSearchParams(location.search).get('src')||'';
+    send.disabled=true;send.textContent='Joining…';
+    try{
+      // The server drops anything sent within 3 seconds as a robot; someone using autofill can be that quick, so wait it out.
+      var early=3500-(performance.now()-opened);if(early>0)await new Promise(function(ok){setTimeout(ok,early)});
+      // How long they took, not the time on their clock: a clock running fast would look like a robot.
+      v.took=Math.round(performance.now()-opened);
+      var r=await fetch(ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(v)});
+      var j=await r.json().catch(function(){return {}});
+      if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');
+      form.hidden=true;document.getElementById('lead').hidden=true;var t=document.getElementById('thanks');t.hidden=false;t.querySelector('h2').focus();
+    }catch(err){show('form',err instanceof TypeError?'We couldn’t send that. Check your connection and try again.':err.message)}
+    send.disabled=false;send.textContent='Join the waitlist';
+  });
+})();
+</script>
+</body>
+</html>
