@@ -1716,12 +1716,12 @@ class Component extends DCLogic {
  const fr=(f)=>f.dataset.site==='fr';
  const say=(f,en,fra)=>fr(f)?fra:en;
  const ready=(f)=>{
-  if(f.dataset.started)return;f.dataset.started=String(Date.now());
+  if(f.dataset.started)return;f.dataset.started=String(performance.now());
   const q=new URLSearchParams(location.hash.split('?')[1]||'');
   for(const [n,v] of [['reason',q.get('reason')],['product',q.get('product')]]){const sel=f.elements[n];if(sel&&v&&[...sel.options].some(o=>o.value===v))sel.value=v;}
   if(TURNSTILE_SITEKEY){const slot=f.querySelector('.turnstile-slot');if(slot&&!slot.firstChild){slot.innerHTML='<div class="cf-turnstile" data-sitekey="'+TURNSTILE_SITEKEY+'"></div>';if(!document.getElementById('cf-turnstile-js')){const s=document.createElement('script');s.id='cf-turnstile-js';s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.appendChild(s);}else if(window.turnstile)window.turnstile.render(slot.firstChild);}}
  };
- const LOADED=Date.now();
+ const LOADED=performance.now();
  const scan=()=>document.querySelectorAll('form.sc-enquiry-form').forEach(ready);
  // Also start the clock when someone first clicks into the form (some pages draw it without a change the watcher sees).
  document.addEventListener('focusin',(e)=>{const f=e.target&&e.target.form;if(f&&f.classList.contains('sc-enquiry-form'))ready(f);},true);
@@ -1734,10 +1734,12 @@ class Component extends DCLogic {
   f.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
   const bad=[['firstName',!v('firstName')],['email',!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email'))],['company',!v('company')]].filter(x=>x[1]).map(x=>x[0]);
   if(bad.length){bad.forEach(n=>f.elements[n].setAttribute('aria-invalid','true'));f.elements[bad[0]].focus();status.textContent=say(f,'Please fill in your first name, a valid email and your company.','Merci d’indiquer votre prénom, une adresse e-mail valide et votre entreprise.');return;}
-  const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),phone:v('phone'),company:v('company'),reason:v('reason'),product:v('product'),message:v('message'),newsOptIn:!!(f.elements.newsOptIn&&f.elements.newsOptIn.checked),website:v('website_confirm'),startedAt:Number(f.dataset.started)||LOADED,site:f.dataset.site||'com',page:(location.pathname+location.hash).slice(0,300),tracking};
+  const data={firstName:v('firstName'),lastName:v('lastName'),email:v('email'),phone:v('phone'),company:v('company'),reason:v('reason'),product:v('product'),message:v('message'),newsOptIn:!!(f.elements.newsOptIn&&f.elements.newsOptIn.checked),website:v('website_confirm'),took:0,site:f.dataset.site||'com',page:(location.pathname+location.hash).slice(0,300),tracking};
   const tok=f.querySelector('[name="cf-turnstile-response"]');if(tok)data.turnstileToken=tok.value;
   btn.disabled=true;status.textContent=say(f,'Sending…','Envoi en cours…');
   try{
+   // The portal drops anything sent within 3 seconds as a robot: wait that out, and send how long they took, not the time on their clock (it may be wrong).
+   const since=()=>performance.now()-(Number(f.dataset.started)||LOADED);if(since()<3500)await new Promise(ok=>setTimeout(ok,3500-since()));data.took=Math.round(since());
    const r=await fetch(ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
    const j=await r.json().catch(()=>({}));
    if(!r.ok)throw new Error(j.error||'');
