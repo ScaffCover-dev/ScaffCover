@@ -42,6 +42,9 @@ button:disabled{cursor:default;opacity:.7}
 .small{margin:12px 0 0;font-size:14px;color:var(--on-dark-soft)}
 .thanks{border-top:1px solid var(--hair);padding-top:26px}
 .thanks p{margin:0;font-size:18px;color:var(--on-dark-soft)}
+.thanks .explore{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:24px;border-radius:var(--radius);background:var(--button);color:var(--on-dark);font:700 15px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.thanks .explore:hover{background:var(--button-hover)}
+.thanks .explore:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media (max-width:1000px){
  .page{display:block}
  .hero{position:static;height:clamp(200px,56vw,420px)}
@@ -138,7 +141,7 @@ input{min-height:46px}
  .opening{font-size:12px}
  .product{font-size:11.5px;letter-spacing:.065em}
 }
-@media(forced-colors:active){button{border:1px solid ButtonText}.playmark svg{outline:2px solid ButtonText}}
+@media(forced-colors:active){button,.explore{border:1px solid ButtonText}.playmark svg{outline:2px solid ButtonText}}
 </style>
 </head>
 <body>
@@ -180,6 +183,7 @@ input{min-height:46px}
     <div id="thanks" class="thanks" hidden>
       <h2 tabindex="-1">Thanks, you’re on the waitlist for early access.</h2>
       <p>We’ll email you when it’s available.</p>
+      <a class="explore" href="/">Explore ScaffCover</a>
     </div>
   </section>
 </div></main>
